@@ -1,0 +1,54 @@
+package au.edu.rmit.sept.webapp.repositories;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import au.edu.rmit.sept.webapp.models.Vehicle;
+
+
+
+
+
+@Repository
+public class VehicleRepositoryImpl implements VehicleRepository {
+    private final DataSource dataSource;
+
+    @Autowired
+    public VehicleRepositoryImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    //Get all vehicles in database 
+    @Override
+    public List<Vehicle> getAllVehicles() { 
+        String sql = "SELECT * FROM vehicle";
+        List<Vehicle> vehicles = new ArrayList<>();
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                Vehicle currVehicle = new Vehicle(
+                    rs.getInt("id"),
+                    rs.getString("make"),
+                    rs.getString("model"),
+                    rs.getInt("vehicle_year"),
+                    rs.getString("description")
+                );
+                vehicles.add(currVehicle);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading vehicles", e);
+        }
+        return vehicles;
+    }
+
+}

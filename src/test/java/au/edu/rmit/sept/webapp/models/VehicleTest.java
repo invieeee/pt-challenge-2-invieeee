@@ -2,10 +2,10 @@ package au.edu.rmit.sept.webapp.models;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+
 public class VehicleTest {
+    
     @Test
     public void defaultConstructor_shouldCreateDefaultVehicle() {
         Vehicle vehicle = new Vehicle();
