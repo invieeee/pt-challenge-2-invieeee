@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+  <meta charset="utf-8">
+  <title>Layout page</title>
+  <!-- Semantic UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css" xintegrity="sha512-CqQFL3oTjCj+KbbH1ApeH+O9k+PqO2G+J7hCjQ/W5f/n3c3g4WJ+T5s/hF4Pz/rF2g7zP/y9/7w+G+r/7w==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+  <!-- Layout -->
+  <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
+  <link th:href="@{/css/app.css}" rel="stylesheet" />
+  <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
+  <script th:src="@{/js/app.js}" defer></script>
+  <!-- / Layout -->
+</head>
+
+<body>
+  <main class="container">
+    <div layout:fragment="content">
+      <p>Page content goes here</p>
+    </div>
+  </main>
+</body>
+
+</html>

@@ -1,8 +1,9 @@
 package au.edu.rmit.sept.webapp.services;
 import java.util.List;
-import org.springframework.stereotype.Service;
 import au.edu.rmit.sept.webapp.models.Vehicle;
 import au.edu.rmit.sept.webapp.repositories.VehicleRepository;
+import org.springframework.stereotype.Service;
+
 
 @Service
 public class VehicleService {

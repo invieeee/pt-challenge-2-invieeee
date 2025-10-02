@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+  <title>Main Page</title>
+</head>
+<body>
+  <div layout:fragment="content">
+    <h1>Welcome to the Main Page</h1>
+    <p>This is the main content of the page.</p>
+  </div>
+</body>
+
+<h2>All Vehicles</h2>
+<div th:unless="${#lists.isEmpty(vehicles)}">
+    <table class="ui celled table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="vehicle : ${vehicles}">
+                <td th:text="${vehicle.id}">1</td>
+                <td th:text="${vehicle.make}">Make</td>
+                <td th:text="${vehicle.model}">Model</td>
+                <td th:text="${vehicle.year}">Year</td>
+                <td th:text="${vehicle.description}">Description</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</html>
