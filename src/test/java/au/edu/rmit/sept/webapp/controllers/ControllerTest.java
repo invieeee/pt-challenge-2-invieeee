@@ -1,0 +1,30 @@
+package au.edu.rmit.sept.webapp.controllers;
+import au.edu.rmit.sept.webapp.services.VehicleService;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.ui.ExtendedModelMap;
+import org.springframework.ui.Model;
+import static org.mockito.Mockito.verify;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+
+
+@ExtendWith(MockitoExtension.class)
+public class ControllerTest {
+    @Mock
+    private VehicleService vehicleService;
+
+    @InjectMocks
+    private VehicleController vehicleController;
+
+    @Test
+    void testGetAllVehicles() {
+        Model model = new ExtendedModelMap();
+        vehicleController.getAllVehicles(model);
+        verify(vehicleService).getAllVehicles();
+        assertTrue(model.containsAttribute("vehicles"));
+    }
+}
