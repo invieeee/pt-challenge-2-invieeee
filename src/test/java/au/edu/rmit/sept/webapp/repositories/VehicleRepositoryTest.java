@@ -73,4 +73,24 @@ public class VehicleRepositoryTest {
         assertEquals(2019, vehicle2.getYear());
         assertEquals("A compact car", vehicle2.getDescription());
     }
+
+    @Test
+    void addVehicle_success() throws SQLException { 
+        Vehicle vehicle = new Vehicle();
+        vehicle.setMake("Ford");
+        vehicle.setModel("Focus");
+        vehicle.setYear(2018);
+        vehicle.setDescription("A compact car");
+
+        vehicleRepository.addVehicle(vehicle);
+
+        List<Vehicle> vehicles = vehicleRepository.getAllVehicles();
+        assertEquals(1, vehicles.size());
+
+        Vehicle retrievedVehicle = vehicles.get(0);
+        assertEquals("Ford", retrievedVehicle.getMake());
+        assertEquals("Focus", retrievedVehicle.getModel());
+        assertEquals(2018, retrievedVehicle.getYear());
+        assertEquals("A compact car", retrievedVehicle.getDescription());
+    }
 }
