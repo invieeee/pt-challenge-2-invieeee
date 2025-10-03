@@ -41,8 +41,14 @@ public class ControllerTest {
         assertTrue(view.contains("redirect:/"));
     }
 
-    @Test
+    @Test 
     void testDeleteVehicle() {
-        //need to implement
+        Vehicle vehicle = new Vehicle();
+        vehicle.setId(1);
+
+        String view = vehicleController.deleteVehicle(vehicle.getId());
+        verify(vehicleService).deleteVehicle(vehicle.getId());
+        assertTrue(view.contains("redirect:/"));
     }
+
 }
