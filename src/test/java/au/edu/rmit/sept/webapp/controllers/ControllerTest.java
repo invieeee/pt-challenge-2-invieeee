@@ -9,6 +9,7 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import au.edu.rmit.sept.webapp.models.Vehicle;
 
 
 
@@ -26,5 +27,17 @@ public class ControllerTest {
         vehicleController.getAllVehicles(model);
         verify(vehicleService).getAllVehicles();
         assertTrue(model.containsAttribute("vehicles"));
+    }
+
+    @Test 
+    void testAddVehicle() {
+        Vehicle vehicle = new Vehicle();
+        vehicle.setMake("Toyota");
+        vehicle.setModel("Camry");
+        vehicle.setYear(2020);
+        vehicle.setDescription("A reliable sedan");
+        String view = vehicleController.addVehicle(vehicle);
+        verify(vehicleService).addVehicle(vehicle);
+        assertTrue(view.contains("redirect:/"));
     }
 }
