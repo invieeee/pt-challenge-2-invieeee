@@ -5,6 +5,6 @@ Please follow the instructions and specifications available in the courses canva
 
 ## Information
 
-Student: Name (sXXXXX)
+Student: Jain Poovely (s4016272)
 
-Video URL: <INSERT YOUR VIDEO URL HERE> 
+Video URL: https://rmiteduau-my.sharepoint.com/:v:/r/personal/s4016272_student_rmit_edu_au/Documents/Jain%20Poovely%20-%20s4016272%20-%20COSC2299-2025%20PTC2.mp4?csf=1&web=1&e=lrjLZ6
