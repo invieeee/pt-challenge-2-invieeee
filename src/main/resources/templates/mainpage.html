@@ -1,36 +1,72 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout.html}">
+
 <head>
+    <meta charset="utf-8">
+    <title>Mainpage</title>
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.css">
+    <link th:href="@{./css/global.css}" rel="stylesheet" />
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/app.js}"></script>
+
+  <!-- / Layout -->
   <title>Main Page</title>
 </head>
 <body>
   <div layout:fragment="content">
-    <h1>Welcome to the Main Page</h1>
-    <p>This is the main content of the page.</p>
-  </div>
-</body>
+    <h2>All Vehicles</h2>
+      <div th:unless="${#lists.isEmpty(vehicles)}">
+          <table class="ui celled table">
+              <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="vehicle : ${vehicles}">
+                    <td th:text="${vehicle.id}">1</td>
+                    <td th:text="${vehicle.make}">Make</td>
+                    <td th:text="${vehicle.model}">Model</td>
+                    <td th:text="${vehicle.year}">Year</td>
+                    <td th:text="${vehicle.description}">Description</td>
+                </tr>
+              </tbody>
+          </table>
+      </div>
 
-<h2>All Vehicles</h2>
-<div th:unless="${#lists.isEmpty(vehicles)}">
-    <table class="ui celled table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Make</th>
-                <th>Model</th>
-                <th>Year</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="vehicle : ${vehicles}">
-                <td th:text="${vehicle.id}">1</td>
-                <td th:text="${vehicle.make}">Make</td>
-                <td th:text="${vehicle.model}">Model</td>
-                <td th:text="${vehicle.year}">Year</td>
-                <td th:text="${vehicle.description}">Description</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+      <div th:if="${#lists.isEmpty(vehicles)}">
+          <p>No vehicles available.</p>
+      </div>
+
+      <h5>Add New Vehicle </h5>
+       <form th:action="@{/vehicles/add}" method="post">
+           <div class="mb-3">
+                <label for="make" class="form-label">Make</label>
+                <input type="text" class="form-control" id="make" name="make" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="model" class="form-label">Model</label>
+                <input type="text" class="form-control" id="model" name="model" required>
+            </div>
+            <div class="mb-3">
+                <label for="year" class="form-label">Year</label>
+                <input type="number" class="form-control" id="year" name="year" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Vehicle</button>
+                      
+        </form>
+    </div>
+  </body>
 </html>

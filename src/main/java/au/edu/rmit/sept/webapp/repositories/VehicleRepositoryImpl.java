@@ -51,4 +51,20 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         return vehicles;
     }
 
+    //Add a vehicle to the database
+    @Override
+    public void addVehicle(Vehicle vehicle) {
+        String sql = "INSERT INTO vehicle (make, model, vehicle_year, description) VALUES (?, ?, ?, ?)";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, vehicle.getMake());
+            stmt.setString(2, vehicle.getModel());
+            stmt.setInt(3, vehicle.getYear());
+            stmt.setString(4, vehicle.getDescription());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error adding vehicle", e);
+        }
+    }
+
 }

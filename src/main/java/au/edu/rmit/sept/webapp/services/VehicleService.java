@@ -16,4 +16,8 @@ public class VehicleService {
     public List<Vehicle> getAllVehicles() {
         return vehicleRepository.getAllVehicles();
     }
+
+    public void addVehicle(Vehicle vehicle) {
+        vehicleRepository.addVehicle(vehicle);
+    }
 }
