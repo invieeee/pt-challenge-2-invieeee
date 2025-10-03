@@ -40,4 +40,15 @@ public class ControllerTest {
         verify(vehicleService).addVehicle(vehicle);
         assertTrue(view.contains("redirect:/"));
     }
+
+    @Test 
+    void testDeleteVehicle() {
+        Vehicle vehicle = new Vehicle();
+        vehicle.setId(1);
+
+        String view = vehicleController.deleteVehicle(vehicle.getId());
+        verify(vehicleService).deleteVehicle(vehicle.getId());
+        assertTrue(view.contains("redirect:/"));
+    }
+
 }

@@ -10,4 +10,5 @@ import au.edu.rmit.sept.webapp.models.Vehicle;
 public interface VehicleRepository {
     List<Vehicle> getAllVehicles();
     void addVehicle(Vehicle vehicle);
+    void deleteVehicle(int id);
 }

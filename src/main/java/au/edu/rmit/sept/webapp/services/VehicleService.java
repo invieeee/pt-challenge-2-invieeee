@@ -20,4 +20,8 @@ public class VehicleService {
     public void addVehicle(Vehicle vehicle) {
         vehicleRepository.addVehicle(vehicle);
     }
+
+    public void deleteVehicle(int id) {
+        vehicleRepository.deleteVehicle(id);
+    }
 }

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import au.edu.rmit.sept.webapp.models.Vehicle;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import au.edu.rmit.sept.webapp.services.VehicleService;
 
@@ -32,4 +33,9 @@ public class VehicleController {
         return "redirect:/";
     }
 
+    @PostMapping("/vehicles/delete/{id}")
+    public String deleteVehicle(@PathVariable int id) {
+        vehicleService.deleteVehicle(id);
+        return "redirect:/";
+    }
 }

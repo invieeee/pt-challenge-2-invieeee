@@ -67,4 +67,17 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         }
     }
 
+    //Delete a vehicle from the database
+    @Override
+    public void deleteVehicle(int id) {
+        String sql = "DELETE FROM vehicle WHERE id = ?";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error deleting vehicle", e);
+        }
+    }
+
 }

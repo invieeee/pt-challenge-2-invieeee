@@ -35,6 +35,11 @@
                     <td th:text="${vehicle.model}">Model</td>
                     <td th:text="${vehicle.year}">Year</td>
                     <td th:text="${vehicle.description}">Description</td>
+                    <td>
+                        <form th:action="@{/vehicles/delete/{id}(id=${vehicle.id})}" method="post" onsubmit="return confirm('Are you sure you want to delete this vehicle?');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
                 </tr>
               </tbody>
           </table>
