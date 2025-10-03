@@ -40,4 +40,9 @@ public class ControllerTest {
         verify(vehicleService).addVehicle(vehicle);
         assertTrue(view.contains("redirect:/"));
     }
+
+    @Test
+    void testDeleteVehicle() {
+        //need to implement
+    }
 }
